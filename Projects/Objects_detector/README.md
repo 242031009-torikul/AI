@@ -6,11 +6,6 @@ Street Watch is a web-based object detection application for identifying **pedes
 
 https://torikulislampatoary009.github.io/object_detector_frontend
 
-## Source code
-
-- Frontend: https://github.com/torikulislampatoary009/object_detector_
-- Backend: https://github.com/torikulislampatoary009/object_detector_backend
-
 ## Features
 
 - Photo upload and object detection.
