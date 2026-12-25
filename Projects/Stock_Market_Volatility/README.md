@@ -8,7 +8,8 @@ A web-based machine-learning project that estimates a stock's next trading-day c
 - Health: https://stock-market-2-backend.onrender.com/api/health
 - Model information: https://stock-market-2-backend.onrender.com/api/model-info
 
-> The uploaded frontend source does not include a public frontend URL or GitHub repository URL. Add those links here after confirming the published addresses.
+Live link:
+https://stockmarketvolatility2.vercel.app
 
 ## Features
 
