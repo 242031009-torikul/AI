@@ -1,1 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Street Watch - pedestrian and car detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Street Watch</h1>
+    <p class="tagline">Find pedestrians and cars in photos, videos and your webcam.</p>
+    <div class="status" id="status" role="status">Checking server…</div>
+  </header>
 
+  <main class="layout">
+    <section class="stage-wrap" aria-label="Detection view">
+      <div class="stage" id="stage">
+        <canvas id="canvas" width="960" height="540"></canvas>
+        <div class="placeholder" id="placeholder">
+          <p>Choose a photo, a video or start your webcam.</p>
+        </div>
+        <div class="busy" id="busy" hidden>Detecting…</div>
+      </div>
+      <video id="video" playsinline muted hidden></video>
+      <p class="hint" id="hint"></p>
+    </section>
+
+    <aside class="panel">
+      <div class="tabs" role="tablist" aria-label="Input source">
+        <button role="tab" class="tab active" data-mode="image" aria-selected="true">Photo</button>
+        <button role="tab" class="tab" data-mode="video" aria-selected="false">Video file</button>
+        <button role="tab" class="tab" data-mode="webcam" aria-selected="false">Webcam</button>
+      </div>
+
+      <div class="controls">
+        <div id="ctl-image" class="ctl">
+          <label class="btn primary" for="file-image">Choose photo</label>
+          <input type="file" id="file-image" accept="image/*" hidden>
+        </div>
+        <div id="ctl-video" class="ctl" hidden>
+          <label class="btn primary" for="file-video">Choose video</label>
+          <input type="file" id="file-video" accept="video/*" hidden>
+          <button class="btn" id="btn-video-toggle" disabled>Pause</button>
+        </div>
+        <div id="ctl-webcam" class="ctl" hidden>
+          <button class="btn primary" id="btn-cam">Start webcam</button>
+        </div>
+      </div>
+
+      <div class="counts">
+        <div class="count ped"><span class="num" id="n-ped">0</span><span class="lbl">Pedestrians</span></div>
+        <div class="count car"><span class="num" id="n-car">0</span><span class="lbl">Cars</span></div>
+      </div>
+      <p class="meta" id="meta">Speed: –</p>
+
+      <div class="field">
+        <label for="conf">Minimum confidence <output id="conf-out">35%</output></label>
+        <input type="range" id="conf" min="10" max="90" value="35">
+      </div>
+      <label class="check"><input type="checkbox" id="save" checked> Save results to history</label>
+    </aside>
+  </main>
+
+  <section class="history" aria-labelledby="h-title">
+    <div class="history-head">
+      <h2 id="h-title">History</h2>
+      <div class="totals" id="totals"></div>
+      <button class="btn" id="btn-refresh">Refresh</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>When</th><th>Source</th><th>File</th><th>Pedestrians</th><th>Cars</th><th>Time</th><th></th></tr></thead>
+        <tbody id="history-body"><tr><td colspan="7" class="empty">Nothing saved yet. Run a detection with “Save results” ticked.</td></tr></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <button class="btn" id="prev">Previous</button>
+      <span id="page-info"></span>
+      <button class="btn" id="next">Next</button>
+    </div>
+    <div class=copyr>
+       <p>© Torikul Islam(242031009)</p>
+    </div>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
